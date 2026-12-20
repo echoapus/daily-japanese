@@ -7,12 +7,13 @@
   if (numbered.length >= 3) headings = numbered;
   if (headings.length < 3) return;
   const duplicate = new Set([...document.querySelectorAll('[id]')].map(n => n.id));
+  const targets = new Map();
   const makeList = () => {
     const ol = document.createElement('ol');
     for (const h of headings) {
       const li = document.createElement('li');
       const a = document.createElement('a');
-      a.href = '#' + h.id;
+      a.href = '#' + targets.get(h).id;
       for (const child of h.childNodes) a.append(child.cloneNode(true));
       li.append(a);
       ol.append(li);
@@ -20,13 +21,15 @@
     return ol;
   };
   headings.forEach((h, i) => {
-    if (!h.id) {
+    const target = h.closest('details')?.querySelector('summary') ?? h;
+    targets.set(h, target);
+    if (!target.id) {
       let id = 'reading-section-' + (i + 1);
       while (duplicate.has(id)) id += '-heading';
       duplicate.add(id);
-      h.id = id;
+      target.id = id;
     }
-    h.tabIndex = -1;
+    if (target === h) h.tabIndex = -1;
   });
   const desktop = document.createElement('nav');
   desktop.className = 'toc-wide';
@@ -45,7 +48,7 @@
   mount.append(mobile, desktop);
   mount.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const heading = document.getElementById(a.hash.slice(1));
     if (!heading) return;
     e.preventDefault();
