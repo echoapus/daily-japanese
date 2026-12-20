@@ -2,3 +2,40 @@
 @media(prefers-color-scheme:dark){:root{--ink:#e1ede5;--muted:#aebfb6;--bg:#141d18;--accent:#93ddc1;--line:#43564b;--panel:#24362c}}
 *{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Sans","Noto Sans CJK TC",sans-serif;font-size:1.0625rem;line-height:1.9}
 a{color:var(--accent);text-underline-offset:.22em}header{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.75rem max(1.1rem, calc((100vw - 44rem)/2));font-weight:700}main{max-width:44rem;margin:0 auto;padding:0 1.1rem 4rem}.hero{margin:2.2rem 0 2rem;padding:1.15rem 1.25rem;background:var(--panel);border-radius:1rem}.issue,.level{color:var(--muted);font-size:.94rem;margin:0}.hero h1{font-size:clamp(1.85rem,6vw,3rem);line-height:1.32;margin:.35em 0}h2{margin-top:1.8em;font-size:1.35rem;line-height:1.55}h3{line-height:1.6}ruby{ruby-position:over}rt{font-size:.58em}p{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:.4em .5em;text-align:left;vertical-align:top}details{border:1px solid var(--line);border-radius:.7rem;padding:.6rem 1rem;margin:1.4rem 0}summary{cursor:pointer;color:var(--accent);font-weight:700}summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}aside{padding-top:.75rem;margin-top:2rem;border-top:1px solid var(--line)}aside ol{padding:0;list-style:none}aside li{margin:.45rem 0}aside time{color:var(--muted);display:inline-block;min-width:3.2rem}
+
+/* Phone reading: keep desktop unchanged. */
+@media (max-width: 600px) {
+  html { scroll-padding-top: 4.5rem; }
+  body { font-size: 1.0625rem; line-height: 1.75; }
+  header {
+    position: sticky; top: 0; z-index: 2;
+    gap: .5rem; align-items: center; padding: env(safe-area-inset-top, 0px) 1rem 0;
+    background: var(--bg);
+  }
+  header a { display: inline-flex; align-items: center; min-height: 44px; }
+  header a:first-child { color: var(--ink); text-decoration: none; }
+  header a:last-child { padding-inline: .45rem; }
+  main { min-width: 0; padding: 0 1rem max(2.5rem, env(safe-area-inset-bottom, 0px)); }
+  .hero { margin: .85rem 0 1.25rem; padding: .9rem 1rem; border-radius: .85rem; }
+  .hero h1 { font-size: clamp(1.65rem, 6.4vw, 2.25rem); line-height: 1.34; margin: .22em 0 .28em; }
+  .hero .issue, .hero .level { font-size: .875rem; line-height: 1.5; }
+  article { line-break: strict; }
+  article h2 { font-size: 1.24rem; line-height: 1.75; margin: 1.5em 0 .4em; }
+  article h3 { font-size: 1.08rem; line-height: 1.7; margin: 1.24em 0 .35em; }
+  article p { margin: .56em 0 .78em; }
+  article p:has(ruby) { line-height: 1.98; }
+  ruby rt { font-size: .64em; line-height: 1; }
+  table { table-layout: fixed; max-width: 100%; font-size: .98rem; margin: .6rem 0 1rem; }
+  th, td { padding: .5rem .34rem; overflow-wrap: anywhere; line-height: 1.65; }
+  td:has(ruby), th:has(ruby) { line-height: 1.94; }
+  details { padding: 0 .8rem; margin: 1.2rem 0; }
+  summary { min-height: 44px; padding: .51rem 0; }
+  details[open] { padding-bottom: .55rem; }
+  aside { margin-top: 1.1rem; }
+  aside li { margin: 0; border-bottom: 1px solid var(--line); }
+  aside li a {
+    display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); gap: .55rem;
+    align-items: center; min-height: 44px; padding: .42rem 0;
+    overflow-wrap: anywhere; line-height: 1.5;
+  }
+}
