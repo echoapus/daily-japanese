@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+.tile{fill:#ffead8}.sun{fill:#c9603f}.book{fill:#fffaf0;stroke:#713b2b}
+@media(prefers-color-scheme:dark){.tile{fill:#513526}.sun{fill:#f19973}.book{fill:#ffebd4;stroke:#ffbf9f}.spine{stroke:#9b5e47}}
+</style>
+<rect class="tile" x="0" y="0" width="64" height="64" rx="15"/>
+<circle class="sun" cx="32" cy="24" r="10"/>
+<path class="book" stroke-width="3.6" stroke-linejoin="round" d="M32 36c-6-5-12-7-20-6v18c8-1 14 1 20 6 6-5 12-7 20-6V30c-8-1-14 1-20 6Z"/>
+<path class="spine" d="M32 36v16" fill="none" stroke="#713b2b" stroke-width="3.6"/>
+</svg>
